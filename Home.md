@@ -48,6 +48,7 @@ along with
 
 ## Detect Hidden Files
 // TODO
+
 ## Detect Hooked Functions
 This function detects:  
 - hooked system calls
@@ -60,5 +61,9 @@ This tool is able to detect hooked system calls in the system call table that ar
 
 where the 8 bytes in the middle are replaced with the address of the hooked function.
 
+When the tool is first inserted, a dump of the original system call table is created. When this function is called, the tool compares the addresses in the current system call table with the dump to check for modified addresses. If no difference in address is detected for a particular system call, the first 12 bytes are read and bytes 0,1,10 and 11 are compared with the above unconditional jmp code.
+
+### Hooked fops
+The fops of /, /proc and /sys are sometimes hooked instead of system calls to avoid hook detection in the system call table. This tool scans for the unconditional jmp code in the fops of these directories as well. 
 
 ## Detect Hidden Modules

@@ -2,10 +2,10 @@
 This is a simple LKM tool meant to detect LKM rootkits on Linux. 
 
 # Features
-- Detect Hidden PIDs
-- Detect Hidden Files
-- Detect Hooked Functions
-- Detect Hidden Modules
+- [Detect Hidden PIDs](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-pids)
+- [Detect Hidden Files](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-files)
+- [Detect Hooked Functions](https://github.com/lckjosh/DetectionTool/wiki#detect-hooked-functions)
+- [Detect Hidden Modules](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-modules)
 
 # Tested Environments
 - Ubuntu 16.04 (4.15.0-45-generic)

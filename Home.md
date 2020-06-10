@@ -73,3 +73,5 @@ The fops of "/", "/proc" and "/sys" are sometimes hooked instead of system calls
 Adapted from [tyton](https://github.com/nbulischeck/tyton).
 
 This function checks if `find_module` is able to find the module referenced for each kobj entry. If it is unable to, the module is trying to hide. This function only works if the rootkit has the ability to both hide AND unhide itself.
+
+# Testing

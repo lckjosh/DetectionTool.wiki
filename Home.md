@@ -47,5 +47,18 @@ along with
 - "ps" command.
 
 ## Detect Hidden Files
+// TODO
 ## Detect Hooked Functions
+This function detects:  
+- hooked system calls
+- hooked fops for "/", "/proc" and "/sys"
+
+### Hooked system calls
+This tool is able to detect hooked system calls in the system call table that are hooked via replacing the address of the original function in the table with the address of a hooked function, or by using inline hooking with the unconditional jmp code of  
+
+```\x48\xb8\x00\x00\x00\x00\x00\x00\x00\x00\xff\xe0```  
+
+where the 8 bytes in the middle are replaced with the address of the hooked function.
+
+
 ## Detect Hidden Modules

@@ -31,7 +31,8 @@ Options:
 ```
 # Explanation of Functions
 ## Detect Hidden PIDs
-Adapted from the [unhide](http://www.unhide-forensics.info/) project.  
+Adapted from [unhide](http://www.unhide-forensics.info/).
+
 This function compares the outputs of the following system calls:
 - kill
 - getpriority
@@ -45,6 +46,8 @@ This function compares the outputs of the following system calls:
 along with 
 - "/proc" entries
 - "ps" command.
+
+Discrepancies in the outputs can provide information on which PIDs were hidden.
 
 ## Detect Hidden Files
 // TODO
@@ -64,6 +67,9 @@ where the 8 bytes in the middle are replaced with the address of the hooked func
 When the tool is first inserted, a dump of the original system call table is created. When this function is called, the tool compares the addresses in the current system call table with the dump to check for modified addresses. If no difference in address is detected for a particular system call, the first 12 bytes are read and bytes 0,1,10 and 11 are compared with the above unconditional jmp code.
 
 ### Hooked fops
-The fops of /, /proc and /sys are sometimes hooked instead of system calls to avoid hook detection in the system call table. This tool scans for the unconditional jmp code in the fops of these directories as well. 
+The fops of "/", "/proc" and "/sys" are sometimes hooked instead of system calls to avoid hook detection in the system call table. This tool scans for the unconditional jmp code in the fops of these directories as well. 
 
 ## Detect Hidden Modules
+Adapted from [tyton](https://github.com/nbulischeck/tyton).
+
+This function checks if `find_module` is able to find the module referenced for each kobj entry. If it is unable to, the module is trying to hide. This function only works if the rootkit has the ability to both hide AND unhide itself.

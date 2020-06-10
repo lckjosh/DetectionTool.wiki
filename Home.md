@@ -31,6 +31,21 @@ Options:
 ```
 # Explanation of Functions
 ## Detect Hidden PIDs
+Adapted from the [unhide](http://www.unhide-forensics.info/) project.  
+This function compares the outputs of the following system calls:
+- kill
+- getpriority
+- getpgid
+- getsid
+- sched_getaffinity
+- sched_getparam
+- sched_getscheduler
+- sched_rr_get_interval
+
+along with 
+- "/proc" entries
+- "ps" command.
+
 ## Detect Hidden Files
 ## Detect Hooked Functions
 ## Detect Hidden Modules

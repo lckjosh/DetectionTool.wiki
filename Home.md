@@ -8,7 +8,9 @@ This is a simple LKM tool meant to detect LKM rootkits on Linux.
 - [Detect Hidden Modules](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-modules)
 
 # Tested Environments
-- Ubuntu 16.04 (4.15.0-45-generic)
+- Ubuntu 16.04
+  - 4.15.0-45-generic
+  - 4.4.0-22-generic (for rootkits only compatible with 4.4)
 
 # Installation
 **NOTE: Ensure SMAP is disabled (most rootkits will not work with it enabled anyway)**
@@ -75,10 +77,11 @@ Adapted from [tyton](https://github.com/nbulischeck/tyton).
 This function checks if `find_module` is able to find the module referenced for each kobj entry. If it is unable to, the module is trying to hide. This function only works if the rootkit has the ability to both hide AND unhide itself.
 
 # Testing Results
-## Ubuntu 16.04 (4.15.0-45-generic)  
+## Ubuntu 16.04
 | Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
 |-|:-:|:-:|:-:|:-:|
 | [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ |  | ✓ | ✓ |
 | [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ |  | ✓ |  |
 | [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ |  | ✓ | ✓ |
 | [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ |  |  | ✓ |
+| [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ |  | ✓ | ✓ |

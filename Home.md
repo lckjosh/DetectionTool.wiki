@@ -76,9 +76,9 @@ This function checks if `find_module` is able to find the module referenced for 
 
 # Testing Results
 ## Ubuntu 16.04 (4.15.0-45-generic)  
-| Rootkit         | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
-|-----------------|:------------------:|:-------------------:|:-----------------------:|:---------------------:|
-| Diamorphine     |          ✓         |                     |            ✓            |           ✓           |
-| LilyOfTheValley |          ✓         |                     |            ✓            |                       |
-| Nuk3gh0st       |          ✓         |                     |            ✓            |           ✓           |
-| Reptile         |          ✓         |                     |                         |           ✓           |
+| Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
+|-|:-:|:-:|:-:|:-:|
+| [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ |  | ✓ | ✓ |
+| [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ |  | ✓ |  |
+| [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ |  | ✓ | ✓ |
+| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ |  |  | ✓ |

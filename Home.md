@@ -74,4 +74,11 @@ Adapted from [tyton](https://github.com/nbulischeck/tyton).
 
 This function checks if `find_module` is able to find the module referenced for each kobj entry. If it is unable to, the module is trying to hide. This function only works if the rootkit has the ability to both hide AND unhide itself.
 
-# Testing
+# Testing Results
+## Ubuntu 16.04 (4.15.0-45-generic)  
+| Rootkit         | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
+|-----------------|:------------------:|:-------------------:|:-----------------------:|:---------------------:|
+| Diamorphine     |          ✓         |                     |            ✓            |           ✓           |
+| LilyOfTheValley |          ✓         |                     |            ✓            |                       |
+| Nuk3gh0st       |          ✓         |                     |            ✓            |           ✓           |
+| Reptile         |          ✓         |                     |                         |           ✓           |

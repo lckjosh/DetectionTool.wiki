@@ -53,6 +53,7 @@ Discrepancies in the outputs can provide information on which PIDs were hidden.
 
 ## Detect Hidden Files
 Adapted from inodeyou: http://www.unixist.com/security/detecting-hidden-files/index.html
+Enhanced Version used by this LKM: https://github.com/fy-fy-fy/inodeyou-again
 
 inodeyou compares the view of the filesystem inodes via the read() syscall, and from the getdent() and stat() syscall. If an inode is discovered by the read() syscall and not from getdent() and stat(), it is likely that either the read(), getdent(), or stat() syscall is hooked by the rootkit, so some entries are hidden by the "ls" command. 
 
@@ -69,7 +70,7 @@ Recommended Usage:
 ```
 python3 script-name.py /dev/sda1 / /
 ```
-The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the script is executed once to form the baseline, and when the user subsequently invokes this script, it will be compared to the baseline. 
+The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded (TODO), the script is executed once to form the baseline, and when the user subsequently invokes this script, it will be compared to the baseline. 
 
 The script roughly takes around 2 minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit. 
 

@@ -99,7 +99,7 @@ This function checks if `find_module` is able to find the module referenced for 
 # Testing Results
 ## Ubuntu 16.04
 | Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
-|-|-|-|-|-|
+|-|:-:|:-:|:-:|:-:|
 | [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ | ✓ | ✓ | ✓ |
 | [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ | ✓ | ✓ |  |
 | [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ | ✓ | ✓ | ✓ |

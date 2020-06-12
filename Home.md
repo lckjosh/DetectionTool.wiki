@@ -52,7 +52,26 @@ along with
 Discrepancies in the outputs can provide information on which PIDs were hidden.
 
 ## Detect Hidden Files
-// TODO
+Adapted from inodeyou: http://www.unixist.com/security/detecting-hidden-files/index.html
+
+inodeyou compares the view of the filesystem inodes via the read() syscall, and from the getdent() and stat() syscall. If an inode is discovered by the read() syscall and not from getdent() and stat(), it is likely that either the read(), getdent(), or stat() syscall is hooked by the rootkit, so some entries are hidden by the "ls" command. 
+
+However, this may still return many false positives when scanning recursive directories. A false positive occurs when the script incorrectly states that a rootkit is hiding a particular inode when it is not. 
+
+The original inodeyou functionality is extended by using integrity-based checks comparing a compromised system with a clean system, which eliminates most of the false positives. Using an integrity-based check also shortens the time it takes for the script to find positives. The Seluth Kit (TSK) commands are also used to reduce further false positives. Other false positives can be placed into a text file (false-positives.txt) which will be ignored by the script. 
+
+Dependencies required for this script are: 
+- Python 3 (At least version 3.5)
+- The Seluth Kit (TSK) 
+- pytsk3 module
+
+Recommended Usage:
+```
+python3 script-name.py /dev/sda1 / /
+```
+The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the script is executed once to form the baseline, and when the user subsequently invokes this script, it will be compared to the baseline. 
+
+The script roughly takes around 2 minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit. 
 
 ## Detect Hooked Functions
 This function detects:  
@@ -80,9 +99,9 @@ This function checks if `find_module` is able to find the module referenced for 
 ## Ubuntu 16.04
 | Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
 |-|-|-|-|-|
-| [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ |  | ✓ | ✓ |
-| [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ |  | ✓ |  |
-| [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ |  | ✓ | ✓ |
-| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ |  |  | ✓ |
-| [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ |  | ✓ | ✓ |
-| [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ |  | ✓ |  |
+| [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ | ✓ | ✓ | ✓ |
+| [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ | ✓ | ✓ |  |
+| [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ | ✓ | ✓ | ✓ |
+| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |
+| [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ | ✓ | ✓ | ✓ |
+| [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ | not yet tested  | ✓ |  |

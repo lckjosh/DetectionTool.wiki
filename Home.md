@@ -13,7 +13,6 @@ This is a simple LKM tool meant to detect LKM rootkits on Linux.
   - 4.4.0-22-generic (for rootkits only compatible with 4.4)
 
 # Installation
-**NOTE: Ensure SMAP is disabled (most rootkits will not work with it enabled anyway)**
 ```
 git clone https://github.com/lckjosh/DetectionTool.git
 cd DetectionTool

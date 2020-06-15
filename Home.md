@@ -11,6 +11,8 @@ This is a simple LKM tool meant to detect LKM rootkits on Linux.
 - Ubuntu 16.04
   - 4.15.0-45-generic
   - 4.4.0-22-generic (for rootkits only compatible with 4.4)
+- Ubuntu 18.04
+  - 5.3.0-28-generic // TODO: fork rootkits to work on 5.x
 
 # Installation
 ```

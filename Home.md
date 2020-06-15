@@ -105,4 +105,4 @@ This function checks if `find_module` is able to find the module referenced for 
 | [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ | ✓ | ✓ | ✓ |
 | [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |
 | [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ | ✓ | ✓ | ✓ |
-| [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ | not yet tested  | ✓ |  |
+| [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ |  | ✓ |  |

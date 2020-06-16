@@ -107,3 +107,8 @@ This function checks if `find_module` is able to find the module referenced for 
 | [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |
 | [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ | ✓ | ✓ | ✓ |
 | [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ |  | ✓ |  |
+
+## Ubuntu 18.04
+| Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
+|-|:-:|:-:|:-:|:-:|
+| [LilyOfTheValley](https://github.com/lckjosh/LilyOfTheValley) (forked) | ✓ |TODO| ✓ |  |

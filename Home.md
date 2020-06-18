@@ -60,20 +60,21 @@ inodeyou compares the view of the filesystem inodes via the read() syscall, and 
 
 However, this may still return many false positives when scanning recursive directories. A false positive occurs when the script incorrectly states that a rootkit is hiding a particular inode when it is not. 
 
-The original inodeyou functionality is extended by using integrity-based checks comparing a compromised system with a clean system, which eliminates most of the false positives. Using an integrity-based check also shortens the time it takes for the script to find positives. The Seluth Kit (TSK) commands are also used to reduce further false positives. Other false positives can be placed into a text file (false-positives.txt) which will be ignored by the script. 
+The original inodeyou functionality is extended by using integrity-based checks comparing a compromised system with a clean system, which eliminates most of the false positives. Using an integrity-based check also shortens the time it takes for the script to find positives. The Seluth Kit (TSK) commands are also used to reduce further false positives by ignoring recently deleted inodes. Other false positives entries can be placed into a text file (false-positives.txt) which will be ignored by the script. 
 
 Dependencies required for this script are: 
-- Python 3 (At least version 3.5)
+- Python 3 (Version 3.5) 
 - The Seluth Kit (TSK) 
+- python3-dev 
 - pytsk3 module
 
-Recommended Usage:
+Recommended Usage (For the stand-alone script):
 ```
-python3 script-name.py /dev/sda1 / /
+python3 hidden-inode-detector.py /dev/sda1 / /
 ```
-The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded (TODO), the script is executed once to form the baseline, and when the user subsequently invokes this script, it will be compared to the baseline. 
+The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the user can run the script (using tool -f) to form the initial baseline. When the user subsequently invokes this script, it will be compared to the baseline. 
 
-The script roughly takes around 2 minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit. 
+The script roughly takes around a few minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit. 
 
 ## Detect Hooked Functions
 This function detects:  

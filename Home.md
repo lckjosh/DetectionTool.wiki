@@ -87,9 +87,9 @@ Recommended Usage (For the stand-alone script):
 ```
 python3 hidden-inode-detector.py /dev/sda1 / /
 ```
-The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the user can run the script (using tool -f) to form the initial baseline. When the user subsequently invokes this script, it will be compared to the baseline. 
+The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the user is to form the initial baseline by running `sudo ./client -f`. When the user subsequently invokes this script, it will be compared to the baseline. 
 
-The Python script is embedded in the user-space C program using Python/C API. If the script is called from client.c with "tool -f", a python version of 3.5 is required. More recent python versions will be added for more support for other Ubuntu distros in the future. 
+The Python script for this function is embedded in the user-space C program using Python/C API. 
 
 The script roughly takes around a few minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit. 
 

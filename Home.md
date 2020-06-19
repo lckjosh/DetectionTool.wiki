@@ -15,12 +15,7 @@ This is a simple LKM tool meant to detect LKM rootkits on Linux.
   - 5.3.0-28-generic // TODO: fork rootkits to work on 5.x
 
 # Installation
-```
-git clone https://github.com/lckjosh/DetectionTool.git
-cd DetectionTool
-make
-gcc client.c -o client
-```
+
 ## Dependencies
 - Linux Headers 
 - GCC Compiler (Version > 5.0.0)
@@ -30,14 +25,17 @@ gcc client.c -o client
 
 For Debian-based distros: 
 ```
-sudo apt install linux-headers-$(uname -r)
-sudo apt install build-essential
-
-sudo apt install sleuthkit 
-sudo apt install python3
-sudo apt install python3-pip
-sudo pip3 install pytsk3
+sudo apt install linux-headers-$(uname -r) build-essential sleuthkit python3 python3-pip
+pip3 install pytsk3
 ```
+## Cloning and Compilation
+```
+git clone https://github.com/lckjosh/DetectionTool.git
+cd DetectionTool
+make
+gcc client.c $(python3.5-config --cflags) $(python3.5-config --ldflags) -o client
+```
+
 # Usage
 ```
 sudo insmod detectiontool.ko
@@ -77,11 +75,11 @@ inodeyou compares the view of the filesystem inodes via the read() syscall, and 
 
 However, this may still return many false positives when scanning recursive directories. A false positive occurs when the script incorrectly states that a rootkit is hiding a particular inode when it is not. 
 
-The original inodeyou functionality is extended by using integrity-based checks comparing a compromised system with a clean system, which eliminates most of the false positives. Using an integrity-based check also shortens the time it takes for the script to find positives. The Seluth Kit (TSK) commands are also used to reduce further false positives by ignoring recently deleted inodes. Other false positives entries can be placed into a text file (false-positives.txt) which will be ignored by the script. 
+The original inodeyou functionality is extended by using integrity-based checks comparing a compromised system with a clean system, which eliminates most of the false positives. Using an integrity-based check also shortens the time it takes for the script to find positives. The Sleuth Kit (TSK) commands are also used to reduce further false positives by ignoring recently deleted inodes. Other false positives entries can be placed into a text file (false-positives.txt) which will be ignored by the script. 
 
 Dependencies required for this script are: 
 - Python 3 (Version 3.5) 
-- The Seluth Kit (TSK) 
+- The Sleuth Kit (TSK) 
 - python3-dev 
 - pytsk3 module
 

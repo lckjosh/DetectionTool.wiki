@@ -21,6 +21,23 @@ cd DetectionTool
 make
 gcc client.c -o client
 ```
+## Dependencies
+- Linux Headers 
+- GCC Compiler (Version > 5.0.0)
+- The Sleuth Kit (TSK) 
+- Python (Version 3.5)
+- pytsk3 module
+
+For Debian-based distros: 
+```
+sudo apt install linux-headers-$(uname -r)
+sudo apt install build-essential
+
+sudo apt install sleuthkit 
+sudo apt install python3
+sudo apt install python3-pip
+sudo pip3 install pytsk3
+```
 # Usage
 ```
 sudo insmod detectiontool.ko
@@ -74,6 +91,8 @@ python3 hidden-inode-detector.py /dev/sda1 / /
 ```
 The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the user can run the script (using tool -f) to form the initial baseline. When the user subsequently invokes this script, it will be compared to the baseline. 
 
+The Python script is embedded in the user-space C program using Python/C API. If the script is called from client.c with "tool -f", a python version of 3.5 is required. More recent python versions will be added for more support for other Ubuntu distros in the future. 
+
 The script roughly takes around a few minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit. 
 
 ## Detect Hooked Functions
@@ -112,5 +131,5 @@ This function checks if `find_module` is able to find the module referenced for 
 ## Ubuntu 18.04
 | Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
 |-|:-:|:-:|:-:|:-:|
-| [LilyOfTheValley](https://github.com/lckjosh/LilyOfTheValley) (forked) | ✓ |TODO| ✓ |  |
-| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ |TODO|  | ✓ |
+| [LilyOfTheValley](https://github.com/lckjosh/LilyOfTheValley) (forked) | ✓ | ✓ | ✓ |  |
+| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |

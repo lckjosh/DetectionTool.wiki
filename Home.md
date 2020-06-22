@@ -15,13 +15,12 @@ This is a simple LKM tool meant to detect LKM rootkits on Linux.
   - 5.3.0-28-generic // TODO: fork rootkits to work on 5.x
 
 # Installation
-
 ## Dependencies
 - Linux Headers 
 - GCC Compiler (Version > 5.0.0)
 - The Sleuth Kit (TSK) 
-- Python (Version 3.5)
-- pytsk3 module
+- Python 3
+- pytsk3 library
 
 For Debian-based distros: 
 ```
@@ -33,8 +32,6 @@ pip3 install pytsk3
 git clone https://github.com/lckjosh/DetectionTool.git
 cd DetectionTool
 make
-chmod +x ./hidden-inode-detector.py
-gcc client.c -o client
 ```
 
 # Usage

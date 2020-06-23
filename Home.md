@@ -41,10 +41,17 @@ sudo insmod detectiontool.ko
 
 Options:
 [-p] detect hidden PIDs (run with sudo)
-[-f] detect hidden files (run with sudo)
+[-f partition-to-scan ] detect hidden files (run with sudo)
 [-s] detect hooked functions
 [-m] detect hidden modules
+
+Examples:
+./client -p
+./client -f /dev/sda1 
+./client -s
+./client -m 
 ```
+
 # Explanation of Functions
 ## Detect Hidden PIDs
 Adapted from [unhide](http://www.unhide-forensics.info/).

@@ -77,7 +77,7 @@ Discrepancies in the outputs can provide information on which PIDs were hidden a
 Adapted from inodeyou: http://www.unixist.com/security/detecting-hidden-files/index.html  
 Enhanced Version used by this LKM: https://github.com/fy-fy-fy/inodeyou-again
 
-inodeyou compares the view of the filesystem inodes via the read() syscall, and from the getdent() and stat() syscall. If an inode is discovered by the read() syscall and not from getdent() and stat(), it is likely that either the read(), getdent(), or stat() syscall is hooked by the rootkit, so some entries are hidden by the "ls" command. 
+inodeyou compares the view of the filesystem inodes via the read() syscall and from the getdent() and stat() syscalls. If an inode is discovered by the read() syscall and not from getdent() and stat(), it is likely that either the read(), getdent(), or stat() syscall is hooked by the rootkit, so that some entries are hidden by the "ls" command. 
 
 However, this may still return many false positives when scanning recursive directories. A false positive occurs when the script incorrectly states that a rootkit is hiding a particular inode when it is not. 
 
@@ -93,7 +93,7 @@ Recommended Usage (For the stand-alone script):
 ```
 python3 hidden-inode-detector.py /dev/sda1 / /
 ```
-The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the user is to form the initial baseline by running `sudo ./client -f /dev/sda1`, where /dev/sda1 is the volume used by the root directory. When the user subsequently invokes this script, it will be compared to the baseline. 
+The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on the /dev/sda1 partition. When the LKM is loaded, the user should form the initial baseline by running `sudo ./client -f /dev/sda1`, where /dev/sda1 is the partition where the root directory or directory to be scanned is mounted on. When the user subsequently invokes this script, it will be compared to the baseline. 
 
 The Python script for this function is embedded in the user-space C program using Python/C API. 
 

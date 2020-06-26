@@ -1,5 +1,5 @@
 # Detection Tool
-This is a simple LKM tool meant to detect LKM rootkits on Linux. 
+This is a simple LKM rootkit detection tool for Linux 4.4+ on x86-64.
 
 # Features
 - [Detect Hidden PIDs](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-pids)

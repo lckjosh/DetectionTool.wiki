@@ -92,7 +92,7 @@ Recommended Usage (For the stand-alone script):
 ```
 python3 hidden-inode-detector.py /dev/sda1 / /
 ```
-The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the user is to form the initial baseline by running `sudo ./client -f`. When the user subsequently invokes this script, it will be compared to the baseline. 
+The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on /dev/sda1. When the LKM is loaded, the user is to form the initial baseline by running `sudo ./client -f /dev/sda1`, where /dev/sda1 is the volume used by the root directory. When the user subsequently invokes this script, it will be compared to the baseline. 
 
 The Python script for this function is embedded in the user-space C program using Python/C API. 
 

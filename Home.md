@@ -35,6 +35,7 @@ make
 ```
 
 # Usage
+__NOTE: RUN `sudo ./client -f` upon initial insertion of module to form initial baseline for detecting hidden inodes.__
 ```
 sudo insmod detectiontool.ko
 ./client [option]

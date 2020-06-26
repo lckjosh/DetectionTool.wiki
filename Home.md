@@ -12,7 +12,7 @@ This is a simple LKM rootkit detection tool for Linux 4.4+ on x86-64.
   - 4.15.0-45-generic
   - 4.4.0-22-generic (for rootkits only compatible with 4.4)
 - Ubuntu 18.04
-  - 5.3.0-28-generic // TODO: fork rootkits to work on 5.x
+  - 5.3.0-28-generic
 
 # Installation
 ## Dependencies

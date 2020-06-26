@@ -56,7 +56,7 @@ Examples:
 ## Detect Hidden PIDs
 Adapted from [unhide](http://www.unhide-forensics.info/).
 
-This function compares the outputs of the following system calls:
+This function compares the outputs of the following system calls with PIDs as input parameters:
 - kill
 - getpriority
 - getpgid
@@ -70,7 +70,7 @@ along with
 - "/proc" entries
 - "ps" command.
 
-Discrepancies in the outputs can provide information on which PIDs were hidden.
+Discrepancies in the outputs can provide information on which PIDs were hidden and which system calls were hooked. For example, if certain system calls return an error when given a specific PID and others return without an error, we can identify which functions were hooked and which PIDs were hidden.
 
 ## Detect Hidden Files
 Adapted from inodeyou: http://www.unixist.com/security/detecting-hidden-files/index.html  
@@ -112,8 +112,14 @@ where the 8 bytes in the middle are replaced with the address of the hooked func
 
 When the function is run, the addresses of each system call in the system call table is checked if it is within the core kernel text. If the address is not, it it likely that the system call has been replaced. If the address of the system call is within the core kernel text, the first 12 bytes are read and bytes 0,1,10 and 11 are compared with the above unconditional jmp code to detect for inline hooking. 
 
+Advantages of using the core kernel text method instead of creating a dump of all system calls when the module is inserted and comparing their addresses when this function is called include:
+- better performance
+- hooked system calls can be identified correctly even if this LKM is inserted after a rootkit LKM
+
+Even though this method will not identify hooked system calls where addresses have been changed to another address still within the core kernel text (e.g. the address of another system call), it is not feasible for a rootkit to do so while still maintaining original functionality of the system call and maintaining stealth and we could not find any open source LKM rootkit that does so. 
+
 ### Hooked fops
-The fops of "/", "/proc" and "/sys" are sometimes hooked instead of system calls to avoid hook detection in the system call table. This tool scans for hooks in the fops of these directories as well using the same method as above. 
+The fops of "/", "/proc" and "/sys" are sometimes hooked instead of system calls to avoid hook detection in the system call table. This tool scans for hooks in the fops of these directories as well using the same methods as above. 
 
 ## Detect Hidden Modules
 Adapted from [tyton](https://github.com/nbulischeck/tyton).

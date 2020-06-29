@@ -122,6 +122,9 @@ Even though this method will not identify hooked system calls where addresses ha
 ### Hooked fops
 The fops of "/", "/proc" and "/sys" are sometimes hooked instead of system calls to avoid hook detection in the system call table. This tool scans for hooks in the fops of these directories as well using the same methods as above. 
 
+### Hooked network protocol functions
+The tool also scans for the network function "seq_ops.show" in "/proc/net/tcp", "/proc/net/tcp6", "/proc/net/udp", "/proc/net/udp6" and checks if it is hooked using the methods above
+
 ## Detect Hidden Modules
 Adapted from [tyton](https://github.com/nbulischeck/tyton).
 

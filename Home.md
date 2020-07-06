@@ -80,7 +80,7 @@ Discrepancies in the outputs can provide information on which PIDs were hidden a
 Adapted from inodeyou: http://www.unixist.com/security/detecting-hidden-files/index.html  
 Enhanced Version used by this LKM: https://github.com/fy-fy-fy/inodeyou-again
 
-inodeyou compares the view of the filesystem inodes via the read() syscall and from the getdent() and stat() syscalls. If an inode is discovered by the read() syscall and not from getdent() and stat(), it is likely that either the read(), getdent(), or stat() syscall is hooked by the rootkit, so that some entries are hidden by the "ls" command. 
+inodeyou compares the view of the filesystem inodes via the read() syscall and from the getdents() and stat() syscalls. If an inode is discovered by the read() syscall and not from getdents() and stat(), it is likely that either the read(), getdents(), or stat() syscall is hooked by the rootkit, so that some entries are hidden by the "ls" command. 
 
 However, this may still return many false positives when scanning recursive directories. A false positive occurs when the script incorrectly states that a rootkit is hiding a particular inode when it is not. 
 

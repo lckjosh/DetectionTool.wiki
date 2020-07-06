@@ -4,6 +4,7 @@ This is a simple LKM rootkit detection tool for Linux 4.4+ on x86-64.
 # Features
 - [Detect Hidden PIDs](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-pids)
 - [Detect Hidden Files](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-files)
+- [Detect Hidden Network Ports](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-network-ports)
 - [Detect Hooked Functions](https://github.com/lckjosh/DetectionTool/wiki#detect-hooked-functions)
 - [Detect Hidden Modules](https://github.com/lckjosh/DetectionTool/wiki#detect-hidden-modules)
 
@@ -43,12 +44,14 @@ sudo insmod detectiontool.ko
 Options:
 [-p] detect hidden PIDs (run with sudo)
 [-f partition-to-scan ] detect hidden files (run with sudo)
+[-n] detect hidden network ports
 [-s] detect hooked functions
 [-m] detect hidden modules
 
 Examples:
 ./client -p
 ./client -f /dev/sda1 
+./client -n 
 ./client -s
 ./client -m 
 ```
@@ -97,7 +100,14 @@ The above python command searches hidden inodes from the root (/) directory recu
 
 The Python script for this function is embedded in the user-space C program using Python/C API. 
 
-The script roughly takes around a few minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit. 
+The script roughly takes around a few minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit.  
+
+## Detect Hidden Network Ports
+Adapted from [unhide](http://www.unhide-forensics.info/).
+
+This function tries to detect hidden network ports by finding TCP and UDP ports that are currently used but not shown in the output of either `netstat` or `ss`. It does this by iterating through the possible port numbers on a system, creating sockets with those port numbers and trying to call `bind()` and `listen()` (only for TCP ports) on those sockets. If `bind()` or `listen()` returns EADDRINUSE and the port is not shown in the output of either `netstat` or `ss`, we can deduce that the port is hidden. 
+
+A limitation of this approach is that since the port space of IPv4 and IPv6 is shared, if a port number is hidden in IPv4 but not IPv6 and `netstat` or `ss` shows the port number in IPv6, this function will not detect the hidden IPv4 port.
 
 ## Detect Hooked Functions
 This function detects:  

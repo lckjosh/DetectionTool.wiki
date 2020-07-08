@@ -58,7 +58,7 @@ Examples:
 
 # Explanation of Functions
 ## Detect Hidden PIDs
-Adapted from [unhide](http://www.unhide-forensics.info/).
+Adapted from [unhide](http://www.unhide-forensics.info/). 
 
 This function compares the outputs of the following system calls with PIDs as input parameters:
 - kill
@@ -109,6 +109,7 @@ This function tries to detect hidden network ports by finding TCP and UDP ports 
 
 A limitation of this function is that since IPv4 and IPv6 port space is shared by default, in the rare scenario that a process binds an IPv6 socket with a specific port number without specifying the `IPV6_V6ONLY` option, trying to bind an IPv4 socket with the same port number would return EADDRINUSE even though the port is not shown as an IPv4 port in either `netstat` or `ss`, resulting in a false positive. 
 
+A theoretical way to remove this false positive is to find a method to create an IPv4 socket to listen only on IPv4 ports and disregard ipv6 ports, similarly to how we create ipv6 sockets to listen only to IPv6 ports with the `IPV6_V6ONLY` socket option to disregard the IPv6 socket picking up on used IPv4 ports. However, we did not manage and have yet to find a straightforward way to achieve this mechanism for IPv4 sockets. 
 ## Detect Hooked Functions
 This function detects:  
 - hooked system calls
@@ -142,17 +143,17 @@ This function checks if `find_module` is able to find the module referenced for 
 
 # Testing Results
 ## Ubuntu 16.04
-| Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
-|-|:-:|:-:|:-:|:-:|
-| [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ | ✓ | ✓ | ✓ |
-| [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ | ✓ | ✓ |  |
-| [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ | ✓ | ✓ | ✓ |
-| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |
-| [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ | ✓ | ✓ | ✓ |
-| [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ |  | ✓ |  |
+| Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules | Detect Hidden Network Ports |
+|-|:-:|:-:|:-:|:-:|:-:|
+| [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ | ✓ | ✓ | ✓ |  |
+| [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ | ✓ | ✓ |  |  |
+| [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |  |
+| [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ | ✓ | ✓ | ✓ |  |
+| [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ |  | ✓ |  |  |
 
 ## Ubuntu 18.04
-| Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules |
-|-|:-:|:-:|:-:|:-:|
-| [LilyOfTheValley](https://github.com/lckjosh/LilyOfTheValley) (forked) | ✓ | ✓ | ✓ |  |
-| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |
+| Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules | Detect Hidden Network Ports |
+|-|:-:|:-:|:-:|:-:|:-:|
+| [LilyOfTheValley](https://github.com/lckjosh/LilyOfTheValley) (forked) | ✓ | ✓ | ✓ |  |  |  
+| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |  |

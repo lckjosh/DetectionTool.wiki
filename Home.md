@@ -107,7 +107,7 @@ Adapted from [unhide](http://www.unhide-forensics.info/).
 
 This function tries to detect hidden network ports by finding TCP and UDP ports that are currently used but not shown in the output of either `netstat` or `ss`. It does this by iterating through the possible port numbers on a system, creating sockets with those port numbers and trying to call `bind()` and `listen()` (only for TCP ports) on those sockets. If `bind()` or `listen()` returns EADDRINUSE and the port is not shown in the output of either `netstat` or `ss`, we can deduce that the port is hidden. 
 
-A limitation of this approach is that since the port space of IPv4 and IPv6 is shared, if a port number is hidden in IPv4 but not IPv6 and `netstat` or `ss` shows the port number in IPv6, this function will not detect the hidden IPv4 port.
+A limitation of this function is that since IPv4 and IPv6 port space is shared by default, in the rare scenario that a process binds an IPv6 socket with a specific port number without specifying the `IPV6_V6ONLY` option, trying to bind an IPv4 socket with the same port number would return EADDRINUSE even though the port is not shows as an IPv4 port in either `netstat` or `ss`, resulting in a false positive. 
 
 ## Detect Hooked Functions
 This function detects:  

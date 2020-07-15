@@ -107,7 +107,7 @@ The inodeyou python script `python3 hidden-inode-detector.py /dev/sda1 / /` sear
 
 ![filescanbase](https://user-images.githubusercontent.com/65337323/87513770-d0064300-c6ab-11ea-9062-7776d56bdcab.PNG)
 
-When the user subsequently invokes this script with another `sudo ./client -f /dev/sda1`, it will be compared to the baseline. Below shows an example of a when the LilyOfTheValley rootkit is loaded into the system before a second scan.
+When the user subsequently invokes this script with another `sudo ./client -f /dev/sda1`, it will be compared to the baseline. Below shows an example of a when the [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) rootkit is loaded into the system before a second scan that detect some inodes hidden by the rootkit
 
 ![filescanlilyofthevalley](https://user-images.githubusercontent.com/65337323/87513812-e2807c80-c6ab-11ea-87c4-fd0520e6eb99.PNG)
 

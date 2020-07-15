@@ -87,7 +87,8 @@ along with
 Discrepancies in the outputs can provide information on which PIDs were hidden and which system calls were hooked. For example, if certain system calls return an error when given a specific PID and others return without an error, we can identify which functions were hooked and which PIDs were hidden.
 
 ## Detect Hidden Files
-Adapted from inodeyou: http://www.unixist.com/security/detecting-hidden-files/index.html  
+Adapted from [inodeyou](http://www.unixist.com/security/detecting-hidden-files/index.html)
+
 Enhanced Version used by this LKM: https://github.com/fy-fy-fy/inodeyou-again
 
 inodeyou compares the view of the filesystem inodes via the read() syscall and from the getdents() and stat() syscalls. If an inode is discovered by the read() syscall and not from getdents() and stat(), it is likely that either the read(), getdents(), or stat() syscall is hooked by the rootkit, so that some entries are hidden by the "ls" command. 
@@ -102,15 +103,18 @@ Dependencies required for this script are:
 - python3-dev 
 - pytsk3 module
 
-Recommended Usage (For the stand-alone script):
-```
-python3 hidden-inode-detector.py /dev/sda1 / /
-```
-The above python command searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on the /dev/sda1 partition. When the LKM is loaded, the user should form the initial baseline by running `sudo ./client -f /dev/sda1`, where /dev/sda1 is the partition where the root directory or directory to be scanned is mounted on. When the user subsequently invokes this script, it will be compared to the baseline. 
+The inodeyou python script `python3 hidden-inode-detector.py /dev/sda1 / /` searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on the /dev/sda1 partition. When the LKM is loaded, the user should form the initial baseline by running `sudo ./client -f /dev/sda1`, where /dev/sda1 is the partition where the root directory or directory to be scanned is mounted on. inodeyou assumes that /dev/sda1 partition has a ext2/ext3/ext4 file system as other file system types such as xfs are not supported by The Sleuth Kit. 
 
-The Python script for this function is embedded in the user-space C program using Python/C API. 
+![filescanbase](https://user-images.githubusercontent.com/65337323/87512441-98969700-c6a9-11ea-9ac5-1d7c791d6ffc.PNG)
 
-The script roughly takes around a few minutes to execute and can take longer depending on the number of inodes hidden by a possible rootkit.  
+When the user subsequently invokes this script with another `sudo ./client -f /dev/sda1`, it will be compared to the baseline. Below shows an example of a when the LilyOfTheValley rootkit is loaded into the system before a second scan.
+
+![filescanlilyofthevalley](https://user-images.githubusercontent.com/65337323/87513476-5ec69000-c6ab-11ea-8528-ada7f5f18f31.PNG)
+
+The Python script for this function is embedded in the user-space C program using Python/C API. The command `./client -f /dev/sdaX` in turn executes the python script with `python3 hidden-inode-detector.py /dev/sdaX / /`
+
+The script roughly takes around a few minutes to execute and can take longer depending on the computing power of the system, number of recently deleted inodes since a previous scan on the filesystem, and the number of inodes hidden by a rootkit.  
+
 
 ## Detect Hidden Network Ports
 Adapted from [unhide](http://www.unhide-forensics.info/).

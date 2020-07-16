@@ -14,6 +14,8 @@ This is a simple LKM rootkit detection tool for Linux 4.4+ on x86-64.
   - 4.4.0-22-generic (for rootkits only compatible with 4.4)
 - Ubuntu 18.04
   - 5.3.0-28-generic
+- CentOS 8.0
+  - 4.18.0-80.el8.x86_64
 
 # Installation
 ## Dependencies
@@ -71,18 +73,18 @@ Examples:
 Adapted from [unhide](http://www.unhide-forensics.info/). 
 
 This function compares the outputs of the following system calls with PIDs as input parameters:
-- kill
-- getpriority
-- getpgid
-- getsid
-- sched_getaffinity
-- sched_getparam
-- sched_getscheduler
-- sched_rr_get_interval
+- `kill()`
+- `getpriority()`
+- `getpgid()`
+- `getsid()`
+- `sched_getaffinity()`
+- `sched_getparam()`
+- `sched_getscheduler()`
+- `sched_rr_get_interval()`
 
 along with 
-- "/proc" entries
-- "ps" command.
+- `/proc` entries
+- `ps` command.
 
 Discrepancies in the outputs can provide information on which PIDs were hidden and which system calls were hooked. For example, if certain system calls return an error when given a specific PID and others return without an error, we can identify which functions were hooked and which PIDs were hidden.
 
@@ -91,11 +93,11 @@ Adapted from [inodeyou](http://www.unixist.com/security/detecting-hidden-files/i
 
 Enhanced Version used by this LKM: https://github.com/fy-fy-fy/inodeyou-again
 
-inodeyou compares the view of the filesystem inodes via the read() syscall and from the getdents() and stat() syscalls. If an inode is discovered by the read() syscall and not from getdents() and stat(), it is likely that either the read(), getdents(), or stat() syscall is hooked by the rootkit, so that some entries are hidden by the "ls" command. 
+inodeyou compares the view of the filesystem inodes via the `read()` syscall and from the `getdents()` and `stat()` syscalls. For example, if an inode is discovered by the `read()` syscall and not from `getdents()` and `stat()`, it is likely that either the `read()`, `getdents()`, or `stat()` syscall is hooked by the rootkit, so that some entries are hidden by the `ls` command. 
 
 However, this may still return many false positives when scanning recursive directories. A false positive occurs when the script incorrectly states that a rootkit is hiding a particular inode when it is not. 
 
-The original inodeyou functionality is extended by using integrity-based checks comparing a compromised system with a clean system, which eliminates most of the false positives. Using an integrity-based check also shortens the time it takes for the script to find positives. The Sleuth Kit (TSK) commands are also used to reduce further false positives by ignoring recently deleted inodes. Other false positives entries can be placed into a text file (false-positives.txt) which will be ignored by the script. 
+The original inodeyou functionality is extended by using integrity-based checks by comparing a compromised system with a clean system, which eliminates most of the false positives. Using an integrity-based check also shortens the time it takes for the script to find positives. The Sleuth Kit (TSK) commands are also used to reduce further false positives by ignoring recently deleted inodes. Other false positives entries can be placed into a text file `false-positives.txt` which will be ignored by the script. 
 
 Dependencies required for this script are: 
 - Python 3 (Version 3.5) 
@@ -103,11 +105,11 @@ Dependencies required for this script are:
 - python3-dev 
 - pytsk3 module
 
-The inodeyou python script `python3 hidden-inode-detector.py /dev/sda1 / /` searches hidden inodes from the root (/) directory recursively, whereby the root is mounted on the /dev/sda1 partition. When the LKM is loaded, the user should form the initial baseline by running `sudo ./client -f /dev/sda1`, where /dev/sda1 is the partition where the root directory or directory to be scanned is mounted on. inodeyou assumes that /dev/sda1 partition has a ext2/ext3/ext4 file system as other file system types such as xfs are not supported by The Sleuth Kit. 
+The inodeyou python script `python3 hidden-inode-detector.py /dev/sda1 / /` searches hidden inodes from the root `/` directory recursively, whereby the root is mounted on the `/dev/sda1` partition. When the LKM is loaded, the user should form the initial baseline by running `sudo ./client -f /dev/sdaX`, where `/dev/sdaX` is the partition where the root directory or directory to be scanned is mounted on. inodeyou assumes that `/dev/sdaX` partition has a ext2/ext3/ext4 file system as other file system types such as xfs are not supported by The Sleuth Kit. 
 
 ![filescanbase](https://user-images.githubusercontent.com/65337323/87513770-d0064300-c6ab-11ea-9062-7776d56bdcab.PNG)
 
-When the user subsequently invokes this script with another `sudo ./client -f /dev/sda1`, it will be compared to the baseline. Below shows an example of a when the [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) rootkit is loaded into the system before a second scan that detect some inodes hidden by the rootkit
+When the user subsequently invokes this script after generating the initial baseline with `sudo ./client -f /dev/sda1`, results will be compared to the baseline. The figure below shows an example of when the [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) rootkit is loaded into the system before the second run of the command, detecting the inodes hidden by the rootkit
 
 ![filescanlilyofthevalley](https://user-images.githubusercontent.com/65337323/87513812-e2807c80-c6ab-11ea-87c4-fd0520e6eb99.PNG)
 
@@ -119,15 +121,17 @@ The script roughly takes around a few minutes to execute and can take longer dep
 ## Detect Hidden Network Ports
 Adapted from [unhide](http://www.unhide-forensics.info/).
 
-This function tries to detect hidden network ports by finding TCP and UDP ports that are currently used but not shown in the output of either `netstat` or `ss`. It does this by iterating through the possible port numbers on a system, creating sockets with those port numbers and trying to call `bind()` and `listen()` (only for TCP ports) on those sockets. If `bind()` or `listen()` returns EADDRINUSE and the port is not shown in the output of either `netstat` or `ss`, we can deduce that the port is hidden. 
+This function tries to detect hidden network ports by finding TCP and UDP ports that are currently used but not shown in the output of either `netstat` or `ss`. It does this by iterating through the possible port numbers on a system, creating sockets with those port numbers and trying to call `bind()` and `listen()` (only for TCP ports) on those sockets. If `bind()` or `listen()` returns `EADDRINUSE` and the port is not shown in the output of either `netstat` or `ss`, we can deduce that the port is hidden. 
 
-A limitation of this function is that since IPv4 and IPv6 port space is shared by default, in the rare scenario that a process binds an IPv6 socket with a specific port number without specifying the `IPV6_V6ONLY` option, trying to bind an IPv4 socket with the same port number would return EADDRINUSE even though the port is not shown as an IPv4 port in either `netstat` or `ss`, resulting in a false positive. 
+A limitation of this function is that since IPv4 and IPv6 port space is shared by default, in the rare scenario that a process binds an IPv6 socket with a specific port number without specifying the `IPV6_V6ONLY` option, trying to bind an IPv4 socket with the same port number would return `EADDRINUSE` even though the port is not shown as an IPv4 port in either `netstat` or `ss`, resulting in a false positive. 
 
-A theoretical way to remove this false positive is to find a method to create an IPv4 socket to listen only on IPv4 ports and disregard ipv6 ports, similarly to how we create ipv6 sockets to listen only to IPv6 ports with the `IPV6_V6ONLY` socket option to disregard the IPv6 socket picking up on used IPv4 ports. However, we did not manage and have yet to find a straightforward way to achieve this mechanism for IPv4 sockets. 
+A theoretical way to remove this false positive is to find a method to create an IPv4 socket to listen only on IPv4 ports and disregard ipv6 ports, similarly to how we create ipv6 sockets to listen only to IPv6 ports with the `IPV6_V6ONLY` socket option to disregard the IPv6 socket picking up on used IPv4 ports. However, we did not manage to do so and have yet to find a straightforward way to achieve this mechanism for IPv4 sockets. 
+
 ## Detect Hooked Functions
 This function detects:  
 - hooked system calls
-- hooked fops for "/", "/proc" and "/sys"
+- hooked fops for `/`, `/proc` and `/sys`
+- hooked network protocol functions
 
 ### Hooked system calls
 This tool is able to detect hooked system calls in the system call table that are hooked via replacing the address of the original function in the table with the address of a hooked function, or by using inline hooking with the unconditional jmp code of  
@@ -145,10 +149,10 @@ Advantages of using the core kernel text method instead of creating a dump of al
 Even though this method will not identify hooked system calls where addresses have been changed to another address still within the core kernel text (e.g. the address of another system call), it is not feasible for a rootkit to do so while still maintaining original functionality of the system call and maintaining stealth and we could not find any open source LKM rootkit that does so. 
 
 ### Hooked fops
-The fops of "/", "/proc" and "/sys" are sometimes hooked instead of system calls to avoid hook detection in the system call table. This tool scans for hooks in the fops of these directories as well using the same methods as above. 
+The fops of `/`, `/proc` and `/sys` are sometimes hooked instead of system calls to avoid hook detection in the system call table. This tool scans for hooks in the fops of these directories as well using the same methods as above. 
 
 ### Hooked network protocol functions
-The tool also scans for the network function "seq_ops.show" in "/proc/net/tcp", "/proc/net/tcp6", "/proc/net/udp", "/proc/net/udp6" and checks if it is hooked using the methods above
+The tool also scans for the network function `seq_ops.show` in `/proc/net/tcp`, `/proc/net/tcp6`, `/proc/net/udp`, `/proc/net/udp6` and checks if it is hooked using the methods above.
 
 ## Detect Hidden Modules
 Adapted from [tyton](https://github.com/nbulischeck/tyton).
@@ -159,15 +163,21 @@ This function checks if `find_module` is able to find the module referenced for 
 ## Ubuntu 16.04
 | Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules | Detect Hidden Network Ports |
 |-|:-:|:-:|:-:|:-:|:-:|
-| [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ | ✓ | ✓ | ✓ |  |
-| [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ | ✓ | ✓ |  |  |
+| [Diamorphine](https://github.com/m0nad/Diamorphine) | ✓ | ✓ | ✓ | ✓ | N.A. |
+| [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) | ✓ | ✓ | ✓ | ✖ | N.A. |
 | [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |  |
-| [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ | ✓ | ✓ | ✓ |  |
-| [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ |  | ✓ |  |  |
+| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ | ✖ | ✓ | N.A. |
+| [nurupo/rootkit](https://github.com/nurupo/rootkit) (4.4 only) | ✓ | ✓ | ✓ | ✓ | N.A. |
+| [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) (4.4 only) | ✓ | N.A. (broken) | ✓ | N.A. (done with syscall hooking) | ✓ |
 
 ## Ubuntu 18.04
 | Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules | Detect Hidden Network Ports |
 |-|:-:|:-:|:-:|:-:|:-:|
-| [LilyOfTheValley](https://github.com/lckjosh/LilyOfTheValley) (forked) | ✓ | ✓ | ✓ |  |  |  
-| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ |  | ✓ |  |
+| [LilyOfTheValley](https://github.com/lckjosh/LilyOfTheValley) (forked) | ✓ | ✓ | ✓ | ✖ | N.A. |  
+| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ | ✖ | ✓ | N.A. |
+
+## CentOS 8.0
+| Rootkit | Detect Hidden PIDs | Detect Hidden Files | Detect Hooked Functions | Detect Hidden Modules | Detect Hidden Network Ports |
+|-|:-:|:-:|:-:|:-:|:-:|
+| [LilyOfTheValley](https://github.com/lckjosh/LilyOfTheValley) (forked) | ✓ | ✓ | ✓ | ✖ | N.A. |  
+| [Reptile](https://github.com/f0rb1dd3n/Reptile) | ✓ | ✓ | ✖ | ✓ | N.A. |

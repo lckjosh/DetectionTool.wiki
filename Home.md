@@ -88,6 +88,10 @@ along with
 
 Discrepancies in the outputs can provide information on which PIDs were hidden and which system calls were hooked. For example, if certain system calls return an error when given a specific PID and others return without an error, we can identify which functions were hooked and which PIDs were hidden.
 
+The below image shows an example of the [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) rootkit hiding a PID with the `nuk3gh0st --hide-pid` rootkit command. The PID then becomes missing in the `ps` command, and was detected when `./client -p` is subsequently executed. 
+
+![hpid-1-demo](https://user-images.githubusercontent.com/65337323/89613706-71e90c00-d8b5-11ea-9dbc-3e670b7f4947.PNG)
+
 ## Detect Hidden Files
 Adapted from [inodeyou](http://www.unixist.com/security/detecting-hidden-files/index.html)
 
@@ -107,11 +111,11 @@ Dependencies required for this script are:
 
 The inodeyou python script `python3 hidden-inode-detector.py /dev/sda1 / /` searches hidden inodes from the root `/` directory recursively, whereby the root is mounted on the `/dev/sda1` partition. When the LKM is loaded, the user should form the initial baseline by running `sudo ./client -f /dev/sdaX`, where `/dev/sdaX` is the partition where the root directory or directory to be scanned is mounted on. inodeyou assumes that `/dev/sdaX` partition has a ext2/ext3/ext4 file system as other file system types such as xfs are not supported by The Sleuth Kit. 
 
-//TODO: Add image
+![hid-5-clean_output](https://user-images.githubusercontent.com/65337323/89612165-b7a3d580-d8b1-11ea-94ad-2151752ef1ea.PNG)
 
 When the user subsequently invokes this script after generating the initial baseline with `sudo ./client -f /dev/sda1`, results will be compared to the baseline. The figure below shows an example of when the [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) rootkit is loaded into the system before the second run of the command, detecting the inodes hidden by the rootkit
 
-//TODO: Add image
+![hid-4-infected_output](https://user-images.githubusercontent.com/65337323/89612089-84f9dd00-d8b1-11ea-8df5-18df5d299a29.PNG)
 
 The Python script for this function is embedded in the user-space C program using Python/C API. The command `./client -f /dev/sdaX` in turn executes the python script with `python3 hidden-inode-detector.py /dev/sdaX / /`
 
@@ -126,6 +130,10 @@ This function tries to detect hidden network ports by finding TCP and UDP ports 
 A limitation of this function is that since IPv4 and IPv6 port space is shared by default, in the rare scenario that a process binds an IPv6 socket with a specific port number without specifying the `IPV6_V6ONLY` option, trying to bind an IPv4 socket with the same port number would return `EADDRINUSE` even though the port is not shown as an IPv4 port in either `netstat` or `ss`, resulting in a false positive. 
 
 A theoretical way to remove this false positive is to find a method to create an IPv4 socket to listen only on IPv4 ports and disregard ipv6 ports, similarly to how we create ipv6 sockets to listen only to IPv6 ports with the `IPV6_V6ONLY` socket option to disregard the IPv6 socket picking up on used IPv4 ports. However, we did not manage to do so and have yet to find a straightforward way to achieve this mechanism for IPv4 sockets. 
+
+In the image below, the [Nuk3Gh0st](https://github.com/ropch4ins/Nuk3Gh0st) rootkit has hidden port 22 from the `netstat -tan` output with the `nuk3gh0st --hide-tcp-port=22` rootkit command. A subsequent `client -n` test detects the missing port 22 from the `netstat -tan` output. 
+
+![image](https://user-images.githubusercontent.com/65337323/89614436-01db8580-d8b7-11ea-874a-f7a2f8014764.png)
 
 ## Detect Hooked Functions
 This function detects:  
@@ -154,10 +162,20 @@ The fops of `/`, `/proc` and `/sys` are sometimes hooked instead of system calls
 ### Hooked network protocol functions
 The tool also scans for the network function `seq_ops.show` in `/proc/net/tcp`, `/proc/net/tcp6`, `/proc/net/udp`, `/proc/net/udp6` and checks if it is hooked using the methods above.
 
+
+
+The image below shows our tool's `./client -s` command successfully detecting the hooked fops of `/` and `/proc` after the [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) rootkit is loaded into the kernel with `insmod`. No hooked network functions are detected for LilyOfTheValley rootkit as it does not have that feature. 
+
+![image](https://user-images.githubusercontent.com/65337323/89614857-e0c76480-d8b7-11ea-9a47-58f983a4e7a4.png)
+
 ## Detect Hidden Modules
 Adapted from [tyton](https://github.com/nbulischeck/tyton).
 
 This function checks if `find_module` is able to find the module referenced for each kobj entry. If it is unable to, the module is trying to hide. This function only works if the rootkit has the ability to both hide AND unhide itself.
+
+The image below shows our tool's `./client -m` command successfully detecting a hidden module `diamorphine` from the [Diamorphine](https://github.com/m0nad/Diamorphine) rootkit that is hidden from the `lsmod` command.
+
+![image](https://user-images.githubusercontent.com/65337323/89615360-06a13900-d8b9-11ea-972f-58f7f56bc2b1.png)
 
 # Testing Results
 ## Ubuntu 16.04

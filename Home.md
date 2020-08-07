@@ -107,11 +107,11 @@ Dependencies required for this script are:
 
 The inodeyou python script `python3 hidden-inode-detector.py /dev/sda1 / /` searches hidden inodes from the root `/` directory recursively, whereby the root is mounted on the `/dev/sda1` partition. When the LKM is loaded, the user should form the initial baseline by running `sudo ./client -f /dev/sdaX`, where `/dev/sdaX` is the partition where the root directory or directory to be scanned is mounted on. inodeyou assumes that `/dev/sdaX` partition has a ext2/ext3/ext4 file system as other file system types such as xfs are not supported by The Sleuth Kit. 
 
-![filescanbase](https://user-images.githubusercontent.com/65337323/87513770-d0064300-c6ab-11ea-9062-7776d56bdcab.PNG)
+//TODO: Add image
 
 When the user subsequently invokes this script after generating the initial baseline with `sudo ./client -f /dev/sda1`, results will be compared to the baseline. The figure below shows an example of when the [LilyOfTheValley](https://github.com/En14c/LilyOfTheValley) rootkit is loaded into the system before the second run of the command, detecting the inodes hidden by the rootkit
 
-![filescanlilyofthevalley](https://user-images.githubusercontent.com/65337323/87513812-e2807c80-c6ab-11ea-87c4-fd0520e6eb99.PNG)
+//TODO: Add image
 
 The Python script for this function is embedded in the user-space C program using Python/C API. The command `./client -f /dev/sdaX` in turn executes the python script with `python3 hidden-inode-detector.py /dev/sdaX / /`
 
